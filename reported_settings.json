@@ -1,0 +1,74 @@
+{
+  "source": "Manuscript settings, transcribed for reference",
+  "dataset": "ziya07/cultural-heritage-learning-dataset-for-iot",
+  "version": 1,
+  "csv_sha256": "0b195dd85d160a1cc2233ddf1708e0cb36e6713a4117627962abb9006c2df922",
+  "split_seed": 42,
+  "training_seeds": [
+    42,
+    73,
+    109,
+    157,
+    211,
+    263,
+    331
+  ],
+  "state": [
+    "site_text_tfidf_pc1",
+    "sensor_reading_zscore_by_type",
+    "hour_div_23",
+    "previous_duration_scaled",
+    "previous_feedback"
+  ],
+  "action_field": "Artifact_Type",
+  "reward_weights_by_component": {
+    "feedback": 0.41,
+    "view": 0.33,
+    "duration": 0.26
+  },
+  "training_specification": {
+    "Learning Setting": "Offline reinforcement learning",
+    "Algorithm": "Conservative Deep Q-Network",
+    "Input Dimension": "5",
+    "Hidden Layer 1": "128 neurons",
+    "Hidden Layer 2": "64 neurons",
+    "Hidden Layer 3": "32 neurons",
+    "Activation Function": "ReLU",
+    "Output Dimension": "4 logged artifact-type actions",
+    "Training Records": "344 records from 69 user trajectories",
+    "Validation Records": "85 records from 15 user trajectories",
+    "Test Records": "71 records from 15 user trajectories",
+    "Batch Size": "64",
+    "Optimizer": "Adam",
+    "Learning Rate": "0.001",
+    "Adam Beta 1": "0.9",
+    "Adam Beta 2": "0.999",
+    "Adam Epsilon": "1 × 10⁻⁷",
+    "Weight Decay": "0.0001",
+    "Discount Factor": "0.93",
+    "Loss Function": "Huber loss with conservative regularization",
+    "Conservative Penalty": "0.17",
+    "Reward Range": "−0.41 to 1.00",
+    "Reward Clipping": "[−1.00, 1.00]",
+    "Gradient Clipping": "Global norm of 1.37",
+    "Replay-buffer Initialization": "All 344 training records loaded before optimization",
+    "Target-network Update": "Every 17 gradient updates",
+    "Maximum Training Epochs": "317",
+    "Early-stopping Patience": "19 epochs",
+    "Minimum Validation Improvement": "0.001",
+    "Random Seed": "User split: 42. Training: 42, 73, 109, 157, 211, 263, 331.",
+    "Training Action": "Logged action from the fixed dataset",
+    "Evaluation Action": "Greedy action based on argmax Q",
+    "Online Exploration": "None",
+    "Model-selection Criterion": "Lowest validation Huber loss",
+    "Final Evaluation": "One-time evaluation on the held-out test set"
+  },
+  "bootstrap": {
+    "seed": 42,
+    "resamples": 20000,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  }
+}
